@@ -1,0 +1,60 @@
+from telegram import Update, ReplyKeyboardMarkup, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
+import os
+
+# टोकन को Environment Variable से लें
+TOKEN = os.environ.get('BOT_TOKEN')
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    keyboard = [
+        ["Abhishek", "Kushwaha"],
+        ["Yadav", "Smart"],
+        ["Lalu"]
+    ]
+    reply_markup = ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+    await update.message.reply_text(
+        "Select a name:",
+        reply_markup=reply_markup
+    )
+
+async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    text = update.message.text
+    
+    if text == "Abhishek":
+        keyboard = [
+            [InlineKeyboardButton("Open Abhishek YouTube", url="http://www.youtube.com/@SagarsKitchen")]
+        ]
+    elif text == "Kushwaha":
+        keyboard = [
+            [InlineKeyboardButton("Open Kushwaha YouTube", url="http://www.youtube.com/@HiteshSongs")]
+        ]
+    elif text == "Yadav":
+        keyboard = [
+            [InlineKeyboardButton("Open Yadav YouTube", url="http://www.youtube.com/@zararadhikaofficial")]
+        ]
+    elif text == "Smart":
+        keyboard = [
+            [InlineKeyboardButton("Open Smart YouTube", url="http://www.youtube.com/@zararadhikaofficial")]
+        ]
+    elif text == "Lalu":
+        keyboard = [
+            [InlineKeyboardButton("Open Lalu YouTube", url="http://www.youtube.com/@zararadhikaofficial")]
+        ]
+    else:
+        return
+
+    reply_markup = InlineKeyboardMarkup(keyboard)
+    await update.message.reply_text(
+        "Click button to open YouTube channel",
+        reply_markup=reply_markup
+    )
+
+def main():
+    app = ApplicationBuilder().token(TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    print("Bot running...")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
